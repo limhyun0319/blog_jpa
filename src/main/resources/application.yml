@@ -1,0 +1,49 @@
+server:
+  port: 8000
+
+
+spring:
+  application:
+    name: blog_jpa
+
+  # mariadb settings
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://localhost:3306/inspire  
+    username: root
+    password: co0319
+
+  jpa:
+    hibernate:
+        # create, create-drop, update, none
+        ddl-auto: none
+
+    show-sql: true
+    properties:
+        hibernate:
+            dialect: org.hibernate.dialect.MariaDBDialect
+            format_sql: true
+            naming: 
+                physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+
+  # redis - in memory DB
+  # docker
+  # docker run -d --name redis-container -p 6379:6379 redis:7.2
+  # docker exec -it redis-container redis-cli
+  # docker run -d --name redis-insight -p 8001:5540 redis/redisinsight:latest
+  # http://localhost:8001/
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 6000ms  
+
+# mybatis setting
+# mybatis:
+#   mapper-locations: /mappers/**/*Mapper.xml
+#   config-location: classpath:/mappers/config/mybatis-config.xml
+
+jwt:
+  secret: ${JWT_SECRET_KEY}
